@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4"><i class="bi bi-shield-check"></i> Admin Dashboard</h2>
+    
+    <!-- System Statistics -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h6>Tổng Users</h6>
+                    <h2>{{ total_users }}</h2>
+                    <small>{{ active_users }} đang hoạt động</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h6>Tổng trò chuyện</h6>
+                    <h2>{{ total_conversations }}</h2>
+                    <small>{{ recent_conversations }} hôm nay</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h6>Ký hiệu</h6>
+                    <h2>{{ sign_conversations }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h6>Giọng nói</h6>
+                    <h2>{{ speech_conversations }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Quick Actions -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-lightning"></i> Thao tác nhanh</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('admin.users') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people"></i> Quản lý Users
+                    </a>
+                    <a href="{{ url_for('admin.create_user') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-person-plus"></i> Tạo User mới
+                    </a>
+                    <a href="{{ url_for('admin.activities') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-clock-history"></i> Xem Activity Log
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Activity Chart -->
+        <div class="col-md-8 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Hoạt động 7 ngày qua</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="activityChart" height="80"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activities -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="bi bi-clock-history"></i> Hoạt động gần đây</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>IP</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for activity in recent_activities %}
+                        <tr>
+                            <td>{{ activity.user.username }}</td>
+                            <td>{{ activity.action }}</td>
+                            <td><small>{{ activity.ip_address }}</small></td>
+                            <td><small>{{ activity.created_at|timeago }}</small></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const ctx = document.getElementById('activityChart');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ daily_data|map(attribute='date')|list|tojson }},
+        datasets: [{
+            label: 'Trò chuyện',
+            data: {{ daily_data|map(attribute='count')|list|tojson }},
+            backgroundColor: 'rgba(54, 162, 235, 0.5)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
+

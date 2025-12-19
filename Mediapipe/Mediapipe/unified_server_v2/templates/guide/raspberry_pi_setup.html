@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Cài đặt Raspberry Pi{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4"><i class="bi bi-cpu"></i> Cài đặt Raspberry Pi Client</h2>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4>1. Requirements</h4>
+            <ul>
+                <li>Raspberry Pi 4 (khuyến nghị 4GB RAM trở lên)</li>
+                <li>Camera USB hoặc Pi Camera</li>
+                <li>Microphone USB</li>
+                <li>LCD Display (tùy chọn)</li>
+            </ul>
+            
+            <h4 class="mt-4">2. Cài đặt Python packages</h4>
+            <div class="bg-light p-3 rounded">
+                <code>
+                    pip install opencv-python mediapipe numpy<br>
+                    pip install flask-sqlalchemy requests<br>
+                    pip install sounddevice faster-whisper<br>
+                    pip install tflite-runtime
+                </code>
+            </div>
+            
+            <h4 class="mt-4">3. Download models</h4>
+            <ul>
+                <li>vsl_landmarks_model.tflite</li>
+                <li>label_encoder.pkl</li>
+                <li>scaler.pkl</li>
+                <li>PhoWhisper-tiny-ct2</li>
+            </ul>
+            
+            <h4 class="mt-4">4. Cấu hình client</h4>
+            <div class="bg-light p-3 rounded">
+                <code>
+                    python client_pi_full.py \<br>
+                    &nbsp;&nbsp;--server-host {{ request.host.split(':')[0] }} \<br>
+                    &nbsp;&nbsp;--server-port 5000 \<br>
+                    &nbsp;&nbsp;--api-key YOUR_API_KEY
+                </code>
+            </div>
+            
+            <h4 class="mt-4">5. Chạy client</h4>
+            <p>Client sẽ tự động:</p>
+            <ul>
+                <li>Kết nối camera và microphone</li>
+                <li>Nhận dạng ký hiệu tay</li>
+                <li>Chuyển giọng nói thành text (push-to-talk)</li>
+                <li>Gửi kết quả lên server</li>
+                <li>Hiển thị trên LCD (nếu có)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="text-center">
+        <a href="{{ url_for('guide.index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+</div>
+{% endblock %}
+

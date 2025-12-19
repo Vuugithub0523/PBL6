@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - {{ current_user.username }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4"><i class="bi bi-person-circle"></i> Thông tin cá nhân</h2>
+    
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <img src="{{ url_for('static', filename='images/avatars/' + current_user.avatar) }}" 
+                         alt="Avatar" class="rounded-circle mb-3" 
+                         style="width: 150px; height: 150px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>{{ current_user.full_name or current_user.username }}</h4>
+                    <p class="text-muted">@{{ current_user.username }}</p>
+                    {% if current_user.is_admin %}
+                    <span class="badge bg-danger">Admin</span>
+                    {% else %}
+                    <span class="badge bg-primary">User</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Thông tin tài khoản</h5>
+                    <a href="{{ url_for('profile.edit') }}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-pencil"></i> Chỉnh sửa
+                    </a>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="30%">Họ tên:</th>
+                            <td>{{ current_user.full_name or '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th>Email:</th>
+                            <td>{{ current_user.email }}</td>
+                        </tr>
+                        <tr>
+                            <th>Tên đăng nhập:</th>
+                            <td>{{ current_user.username }}</td>
+                        </tr>
+                        <tr>
+                            <th>Bio:</th>
+                            <td>{{ current_user.bio or '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th>Ngày tạo:</th>
+                            <td>{{ current_user.created_at|datetime }}</td>
+                        </tr>
+                        <tr>
+                            <th>Đăng nhập cuối:</th>
+                            <td>{{ current_user.last_login|timeago }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="bi bi-key"></i> Bảo mật</h5>
+                            <p class="text-muted">Thay đổi mật khẩu của bạn</p>
+                            <a href="{{ url_for('profile.change_password') }}" class="btn btn-warning">
+                                Đổi mật khẩu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="bi bi-key-fill"></i> API Key</h5>
+                            <p class="text-muted">Quản lý API key cho Raspberry Pi</p>
+                            <a href="{{ url_for('profile.api_key') }}" class="btn btn-info">
+                                Xem API Key
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

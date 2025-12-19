@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Lịch sử trò chuyện{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4"><i class="bi bi-clock-history"></i> Lịch sử trò chuyện</h2>
+    
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="GET" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Loại</label>
+                    <select name="type" class="form-select">
+                        <option value="all" {% if input_type == 'all' %}selected{% endif %}>Tất cả</option>
+                        <option value="sign" {% if input_type == 'sign' %}selected{% endif %}>Ký hiệu</option>
+                        <option value="speech" {% if input_type == 'speech' %}selected{% endif %}>Giọng nói</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Từ ngày</label>
+                    <input type="date" name="from" class="form-control" value="{{ date_from }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Đến ngày</label>
+                    <input type="date" name="to" class="form-control" value="{{ date_to }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Tìm kiếm</label>
+                    <input type="text" name="search" class="form-control" 
+                           placeholder="Nhập từ khóa..." value="{{ search }}">
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i> Tìm kiếm
+                    </button>
+                    <a href="{{ url_for('history.index') }}" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Xóa bộ lọc
+                    </a>
+                    <a href="{{ url_for('history.export') }}" class="btn btn-success">
+                        <i class="bi bi-download"></i> Export JSON
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Results -->
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="10%">Loại</th>
+                            <th width="30%">Nội dung</th>
+                            <th width="30%">Kết quả</th>
+                            <th width="20%">Thời gian</th>
+                            <th width="10%">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for conv in conversations %}
+                        <tr>
+                            <td>
+                                {% if conv.input_type == 'sign' %}
+                                <span class="badge bg-success">Ký hiệu</span>
+                                {% else %}
+                                <span class="badge bg-info">Giọng nói</span>
+                                {% endif %}
+                            </td>
+                            <td><small>{{ conv.raw_text }}</small></td>
+                            <td>{{ conv.processed_text }}</td>
+                            <td><small>{{ conv.created_at|datetime }}</small></td>
+                            <td>
+                                <button class="btn btn-sm btn-danger" 
+                                        onclick="deleteConversation({{ conv.id }})">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                Không tìm thấy kết quả nào
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Pagination -->
+        {% if pagination.pages > 1 %}
+        <div class="card-footer">
+            <nav>
+                <ul class="pagination justify-content-center mb-0">
+                    {% if pagination.has_prev %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ pagination.prev_num }}">Trước</a>
+                    </li>
+                    {% endif %}
+                    
+                    {% for page_num in pagination.iter_pages() %}
+                        {% if page_num %}
+                        <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+                            <a class="page-link" href="?page={{ page_num }}">{{ page_num }}</a>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if pagination.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ pagination.next_num }}">Sau</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function deleteConversation(id) {
+    if (confirm('Bạn có chắc muốn xóa trò chuyện này?')) {
+        fetch(`/history/delete/${id}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        });
+    }
+}
+</script>
+{% endblock %}
+

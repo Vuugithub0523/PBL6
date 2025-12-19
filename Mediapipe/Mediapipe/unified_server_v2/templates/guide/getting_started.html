@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Bắt đầu sử dụng{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4"><i class="bi bi-play-circle"></i> Bắt đầu sử dụng</h2>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4>1. Đăng nhập hệ thống</h4>
+            <p>Sử dụng tài khoản đã đăng ký để đăng nhập vào hệ thống.</p>
+            
+            <h4 class="mt-4">2. Lấy API Key</h4>
+            <p>Truy cập <strong>Profile → API Key</strong> để lấy key cho Raspberry Pi client.</p>
+            <div class="bg-light p-3 rounded">
+                <code>python client_pi_full.py --api-key YOUR_API_KEY</code>
+            </div>
+            
+            <h4 class="mt-4">3. Cấu hình Raspberry Pi</h4>
+            <ul>
+                <li>Cài đặt Python dependencies</li>
+                <li>Kết nối camera và microphone</li>
+                <li>Cấu hình API key và server host</li>
+            </ul>
+            
+            <h4 class="mt-4">4. Bắt đầu sử dụng</h4>
+            <ul>
+                <li><strong>Sign Language:</strong> Thực hiện ký hiệu trước camera</li>
+                <li><strong>Speech-to-Text:</strong> Nhấn SPACE để ghi âm</li>
+                <li>Xem kết quả trên LCD và trong lịch sử trò chuyện</li>
+            </ul>
+            
+            <h4 class="mt-4">5. Xem lịch sử</h4>
+            <p>Truy cập <strong>Lịch sử</strong> để xem tất cả trò chuyện đã lưu.</p>
+        </div>
+    </div>
+    
+    <div class="text-center">
+        <a href="{{ url_for('guide.index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+</div>
+{% endblock %}
+

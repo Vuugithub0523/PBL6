@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Hướng dẫn sử dụng{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4"><i class="bi bi-book"></i> Hướng dẫn sử dụng</h2>
+    
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-hand-index-thumb display-1 text-primary"></i>
+                    <h4 class="mt-3">Bảng chữ cái ký hiệu</h4>
+                    <p class="text-muted">Học bảng chữ cái ngôn ngữ ký hiệu Việt Nam</p>
+                    <a href="{{ url_for('guide.alphabet') }}" class="btn btn-primary">
+                        Xem ngay <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-play-circle display-1 text-success"></i>
+                    <h4 class="mt-3">Bắt đầu sử dụng</h4>
+                    <p class="text-muted">Hướng dẫn sử dụng hệ thống từ đầu</p>
+                    <a href="{{ url_for('guide.getting_started') }}" class="btn btn-success">
+                        Xem ngay <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-cpu display-1 text-info"></i>
+                    <h4 class="mt-3">Cài đặt Raspberry Pi</h4>
+                    <p class="text-muted">Hướng dẫn setup Raspberry Pi client</p>
+                    <a href="{{ url_for('guide.raspberry_pi_setup') }}" class="btn btn-info">
+                        Xem ngay <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-question-circle display-1 text-warning"></i>
+                    <h4 class="mt-3">Khắc phục sự cố</h4>
+                    <p class="text-muted">Giải quyết các vấn đề thường gặp</p>
+                    <a href="{{ url_for('guide.troubleshooting') }}" class="btn btn-warning">
+                        Xem ngay <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Tips -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Mẹo sử dụng</h5>
+        </div>
+        <div class="card-body">
+            <ul class="list-unstyled">
+                <li class="mb-2">
+                    <i class="bi bi-check-circle text-success"></i>
+                    Đảm bảo ánh sáng tốt khi sử dụng camera
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle text-success"></i>
+                    Giữ tay trong khung hình và cách camera khoảng 50cm
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle text-success"></i>
+                    Thực hiện ký hiệu rõ ràng, chậm rãi để tăng độ chính xác
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle text-success"></i>
+                    Với speech-to-text, nói rõ ràng và tránh tiếng ồn xung quanh
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

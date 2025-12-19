@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Bảng chữ cái ký hiệu{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">
+        <i class="bi bi-hand-index-thumb"></i> Bảng chữ cái ký hiệu Việt Nam
+    </h2>
+    
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i>
+        Học và thực hành bảng chữ cái ngôn ngữ ký hiệu để sử dụng hệ thống hiệu quả hơn
+    </div>
+    
+    <div class="row g-4">
+        {% for item in alphabet %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <img src="{{ url_for('static', filename='images/guide/' + item.image) }}" 
+                         alt="{{ item.letter }}" 
+                         class="img-fluid rounded mb-2"
+                         style="max-height: 150px; object-fit: contain;"
+                         onerror="this.src='https://via.placeholder.com/150?text={{ item.letter }}'">
+                    <h3 class="text-primary mb-1">{{ item.letter }}</h3>
+                    <small class="text-muted">{{ item.description }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="mt-4 text-center">
+        <a href="{{ url_for('guide.index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+</div>
+{% endblock %}
+

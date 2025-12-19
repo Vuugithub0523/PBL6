@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - {{ current_user.username }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-speedometer2"></i> Dashboard
+                <small class="text-muted">Chào mừng, {{ current_user.full_name or current_user.username }}!</small>
+            </h2>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-0">Tổng trò chuyện</h6>
+                            <h2 class="mb-0">{{ total_conversations }}</h2>
+                        </div>
+                        <i class="bi bi-chat-dots display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-0">Ký hiệu</h6>
+                            <h2 class="mb-0">{{ sign_count }}</h2>
+                        </div>
+                        <i class="bi bi-hand-index-thumb display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-0">Giọng nói</h6>
+                            <h2 class="mb-0">{{ speech_count }}</h2>
+                        </div>
+                        <i class="bi bi-mic display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-0">7 ngày qua</h6>
+                            <h2 class="mb-0">{{ recent_count }}</h2>
+                        </div>
+                        <i class="bi bi-calendar-week display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Activity Chart -->
+        <div class="col-md-8 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Hoạt động 7 ngày qua</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="activityChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Hoạt động gần đây</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for activity in recent_activities %}
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ activity.action }}</h6>
+                                <small class="text-muted">{{ activity.created_at|timeago }}</small>
+                            </div>
+                            {% if activity.description %}
+                            <small class="text-muted">{{ activity.description }}</small>
+                            {% endif %}
+                        </div>
+                        {% else %}
+                        <div class="list-group-item text-muted text-center">
+                            Chưa có hoạt động nào
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Conversations -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-chat-left-text"></i> Trò chuyện gần đây</h5>
+                    <a href="{{ url_for('history.index') }}" class="btn btn-sm btn-primary">
+                        Xem tất cả
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Loại</th>
+                                    <th>Nội dung</th>
+                                    <th>Kết quả</th>
+                                    <th>Thời gian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for conv in latest_conversations %}
+                                <tr>
+                                    <td>
+                                        {% if conv.input_type == 'sign' %}
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-hand-index-thumb"></i> Ký hiệu
+                                        </span>
+                                        {% else %}
+                                        <span class="badge bg-info">
+                                            <i class="bi bi-mic"></i> Giọng nói
+                                        </span>
+                                        {% endif %}
+                                    </td>
+                                    <td><small>{{ conv.raw_text[:50] }}...</small></td>
+                                    <td>{{ conv.processed_text }}</td>
+                                    <td><small class="text-muted">{{ conv.created_at|timeago }}</small></td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        Chưa có trò chuyện nào
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// Activity Chart
+const ctx = document.getElementById('activityChart');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ daily_data|map(attribute='date')|list|tojson }},
+        datasets: [{
+            label: 'Số lượng trò chuyện',
+            data: {{ daily_data|map(attribute='count')|list|tojson }},
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            tension: 0.1,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
+

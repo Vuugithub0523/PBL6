@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Chi tiết User - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">
+        <i class="bi bi-person-circle"></i> Chi tiết User: {{ user.username }}
+    </h2>
+    
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <img src="{{ url_for('static', filename='images/avatars/' + user.avatar) }}" 
+                         alt="Avatar" class="rounded-circle mb-3" 
+                         style="width: 150px; height: 150px; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>{{ user.full_name or user.username }}</h4>
+                    <p class="text-muted">@{{ user.username }}</p>
+                    {% if user.is_admin %}
+                    <span class="badge bg-danger">Admin</span>
+                    {% else %}
+                    <span class="badge bg-primary">User</span>
+                    {% endif %}
+                    {% if not user.is_active %}
+                    <span class="badge bg-secondary">Inactive</span>
+                    {% endif %}
+                    
+                    <hr>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-warning btn-sm" onclick="toggleActive({{ user.id }}, {{ user.is_active|tojson }})">
+                            {% if user.is_active %}
+                            <i class="bi bi-lock"></i> Khóa tài khoản
+                            {% else %}
+                            <i class="bi bi-unlock"></i> Mở khóa
+                            {% endif %}
+                        </button>
+                        <button class="btn btn-info btn-sm" onclick="toggleAdmin({{ user.id }}, {{ user.is_admin|tojson }})">
+                            {% if user.is_admin %}
+                            <i class="bi bi-shield-slash"></i> Gỡ Admin
+                            {% else %}
+                            <i class="bi bi-shield-check"></i> Set Admin
+                            {% endif %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h6>Thống kê</h6>
+                    <table class="table table-sm table-borderless mb-0">
+                        <tr>
+                            <td>Tổng trò chuyện:</td>
+                            <td><strong>{{ total_conversations }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Ký hiệu:</td>
+                            <td><strong>{{ sign_count }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Giọng nói:</td>
+                            <td><strong>{{ speech_count }}</strong></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0">Thông tin chi tiết</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="30%">Email:</th>
+                            <td>{{ user.email }}</td>
+                        </tr>
+                        <tr>
+                            <th>Họ tên:</th>
+                            <td>{{ user.full_name or '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th>Ngày tạo:</th>
+                            <td>{{ user.created_at|datetime }}</td>
+                        </tr>
+                        <tr>
+                            <th>Đăng nhập cuối:</th>
+                            <td>{{ user.last_login|timeago }}</td>
+                        </tr>
+                        <tr>
+                            <th>API Key:</th>
+                            <td><code>{{ user.api_key }}</code></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0">Trò chuyện gần đây</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Loại</th>
+                                    <th>Nội dung</th>
+                                    <th>Thời gian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for conv in recent_conversations %}
+                                <tr>
+                                    <td>
+                                        {% if conv.input_type == 'sign' %}
+                                        <span class="badge bg-success">Sign</span>
+                                        {% else %}
+                                        <span class="badge bg-info">Speech</span>
+                                        {% endif %}
+                                    </td>
+                                    <td><small>{{ conv.processed_text[:50] }}</small></td>
+                                    <td><small>{{ conv.created_at|timeago }}</small></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Hoạt động gần đây</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for activity in recent_activities %}
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ activity.action }}</h6>
+                                <small>{{ activity.created_at|timeago }}</small>
+                            </div>
+                            <small class="text-muted">IP: {{ activity.ip_address }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a href="{{ url_for('admin.users') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleActive(userId, isActive) {
+    if (confirm('Bạn có chắc muốn thay đổi trạng thái tài khoản này?')) {
+        fetch(`/admin/users/${userId}/toggle-active`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.message);
+            }
+        });
+    }
+}
+
+function toggleAdmin(userId, isAdmin) {
+    if (confirm('Bạn có chắc muốn thay đổi quyền admin của tài khoản này?')) {
+        fetch(`/admin/users/${userId}/toggle-admin`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.message);
+            }
+        });
+    }
+}
+</script>
+{% endblock %}
+

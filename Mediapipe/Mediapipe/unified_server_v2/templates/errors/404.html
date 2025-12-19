@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}404 - Không tìm thấy{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center mt-5">
+            <i class="bi bi-exclamation-triangle display-1 text-warning"></i>
+            <h1 class="display-4 mt-3">404</h1>
+            <h3>Không tìm thấy trang</h3>
+            <p class="text-muted">Trang bạn tìm kiếm không tồn tại hoặc đã bị xóa.</p>
+            
+            <div class="mt-4">
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">
+                    <i class="bi bi-house"></i> Về Dashboard
+                </a>
+                {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary">
+                    <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

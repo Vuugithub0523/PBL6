@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Khắc phục sự cố{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4"><i class="bi bi-question-circle"></i> Khắc phục sự cố</h2>
+    
+    <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    Camera không hoạt động
+                </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    <strong>Giải pháp:</strong>
+                    <ul>
+                        <li>Kiểm tra kết nối camera</li>
+                        <li>Chạy: <code>ls /dev/video*</code> để xem camera có được nhận diện không</li>
+                        <li>Thử thay đổi camera index: <code>cv2.VideoCapture(1)</code></li>
+                        <li>Kiểm tra quyền truy cập camera</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    Microphone không ghi âm được
+                </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    <strong>Giải pháp:</strong>
+                    <ul>
+                        <li>List devices: <code>python -m sounddevice</code></li>
+                        <li>Chọn đúng device ID trong args</li>
+                        <li>Kiểm tra volume và mute</li>
+                        <li>Test với: <code>arecord -l</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    Độ chính xác nhận dạng thấp
+                </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    <strong>Giải pháp:</strong>
+                    <ul>
+                        <li>Đảm bảo ánh sáng tốt</li>
+                        <li>Giữ tay trong khung hình</li>
+                        <li>Thực hiện ký hiệu rõ ràng và chậm</li>
+                        <li>Điều chỉnh confidence threshold trong code</li>
+                        <li>Retrain model nếu cần</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                    FPS thấp, lag
+                </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    <strong>Giải pháp:</strong>
+                    <ul>
+                        <li>Tăng frame-skip: <code>--frame-skip 3</code></li>
+                        <li>Giảm resolution: <code>--resolution 320x240</code></li>
+                        <li>Disable frame streaming: không dùng <code>--enable-frame-streaming</code></li>
+                        <li>Tắt LCD update nếu không cần</li>
+                        <li>Kiểm tra CPU temperature (overclock nếu cần)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                    Không kết nối được server
+                </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    <strong>Giải pháp:</strong>
+                    <ul>
+                        <li>Kiểm tra server đang chạy: <code>netstat -an | grep 5000</code></li>
+                        <li>Ping server: <code>ping {{ request.host.split(':')[0] }}</code></li>
+                        <li>Kiểm tra firewall</li>
+                        <li>Đảm bảo đúng IP và port</li>
+                        <li>Kiểm tra API key đúng chưa</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                    Speech-to-text không chính xác
+                </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    <strong>Giải pháp:</strong>
+                    <ul>
+                        <li>Nói rõ ràng, không quá nhanh</li>
+                        <li>Giảm tiếng ồn xung quanh</li>
+                        <li>Kiểm tra microphone quality</li>
+                        <li>Điều chỉnh beam_size (tăng lên 3-5 để chính xác hơn)</li>
+                        <li>Sử dụng model lớn hơn (base/small thay vì tiny)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4 text-center">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            Nếu vẫn gặp vấn đề, vui lòng liên hệ admin hoặc tạo issue trên GitHub.
+        </div>
+        
+        <a href="{{ url_for('guide.index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+</div>
+{% endblock %}
+
