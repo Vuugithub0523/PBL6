@@ -10,25 +10,34 @@
     
     <div class="alert alert-info">
         <i class="bi bi-info-circle"></i>
-        Học và thực hành bảng chữ cái ngôn ngữ ký hiệu để sử dụng hệ thống hiệu quả hơn
+        <strong>Hướng dẫn:</strong> Học và thực hành bảng chữ cái ngôn ngữ ký hiệu để sử dụng hệ thống hiệu quả hơn. 
+        Mỗi hình ảnh bên dưới mô tả cách thực hiện ký hiệu cho từng chữ cái. Hãy quan sát kỹ và luyện tập theo.
     </div>
     
     <div class="row g-4">
         {% for item in alphabet %}
         <div class="col-6 col-md-4 col-lg-3">
-            <div class="card h-100 text-center">
-                <div class="card-body">
-                    <img src="{{ url_for('static', filename='images/guide/' + item.image) }}" 
-                         alt="{{ item.letter }}" 
-                         class="img-fluid rounded mb-2"
-                         style="max-height: 150px; object-fit: contain;"
-                         onerror="this.src='https://via.placeholder.com/150?text={{ item.letter }}'">
-                    <h3 class="text-primary mb-1">{{ item.letter }}</h3>
+            <div class="card h-100 text-center shadow-sm" style="transition: transform 0.2s;">
+                <div class="card-body d-flex flex-column">
+                    <div class="flex-grow-1 d-flex align-items-center justify-content-center mb-2" style="min-height: 200px;">
+                        <img src="{{ url_for('static', filename='images/alphabet/' + item.image) }}" 
+                             alt="{{ item.letter }}" 
+                             class="img-fluid rounded"
+                             style="max-height: 200px; max-width: 100%; object-fit: contain; cursor: pointer;"
+                             onclick="this.style.transform = this.style.transform === 'scale(1.5)' ? 'scale(1)' : 'scale(1.5)'; this.style.transition = 'transform 0.3s';"
+                             onerror="this.src='https://via.placeholder.com/150?text={{ item.letter }}'">
+                    </div>
+                    <h3 class="text-primary mb-1" style="font-size: 2rem; font-weight: bold;">{{ item.letter }}</h3>
                     <small class="text-muted">{{ item.description }}</small>
                 </div>
             </div>
         </div>
         {% endfor %}
+    </div>
+    
+    <div class="alert alert-secondary mt-4">
+        <i class="bi bi-lightbulb"></i>
+        <strong>Mẹo:</strong> Click vào hình ảnh để phóng to và xem chi tiết cách thực hiện ký hiệu.
     </div>
     
     <div class="mt-4 text-center">

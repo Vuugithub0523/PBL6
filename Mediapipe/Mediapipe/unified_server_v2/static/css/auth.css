@@ -1,0 +1,99 @@
+/*
+ * Authentication Pages Styles
+ * Login, Register
+ */
+
+.auth-container {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl) 0;
+}
+
+.auth-card {
+    background-color: var(--color-main);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: none !important;
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-card .card-body {
+    padding: 2.5rem;
+}
+
+.auth-icon {
+    color: var(--color-button);
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.auth-title {
+    color: var(--color-headline);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.auth-subtitle {
+    color: var(--color-paragraph);
+    margin-bottom: var(--spacing-xl);
+}
+
+.auth-form .form-label {
+    color: var(--color-headline);
+    font-weight: 500;
+    margin-bottom: var(--spacing-sm);
+}
+
+.auth-form .form-control {
+    background-color: var(--color-main);
+    border: var(--border-width) solid var(--border-color);
+    color: var(--color-paragraph);
+    padding: 0.75rem;
+}
+
+.auth-form .form-control:focus {
+    border-color: var(--color-button);
+    box-shadow: none !important;
+}
+
+.auth-form .input-group-text {
+    background-color: var(--color-secondary);
+    border: var(--border-width) solid var(--border-color);
+    color: var(--color-headline);
+}
+
+.auth-form .btn-primary {
+    width: 100%;
+    padding: 0.75rem;
+    font-weight: 600;
+    background-color: var(--color-button);
+    color: var(--color-button-text);
+    border-color: var(--color-button);
+}
+
+.auth-form .btn-primary:hover {
+    background-color: var(--color-highlight);
+    border-color: var(--color-highlight);
+}
+
+.auth-link {
+    color: var(--color-headline);
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    color: var(--color-button);
+}
+
+.form-check-input:checked {
+    background-color: var(--color-button);
+    border-color: var(--color-button);
+}
+
+.form-check-label {
+    color: var(--color-paragraph);
+}
+

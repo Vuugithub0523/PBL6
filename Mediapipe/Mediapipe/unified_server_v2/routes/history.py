@@ -77,9 +77,10 @@ def export():
     
     data = [conv.to_dict() for conv in conversations]
     
+    vietnam_time = datetime.utcnow() + timedelta(hours=7)
     return jsonify({
         'user': current_user.username,
-        'exported_at': datetime.utcnow().isoformat(),
+        'exported_at': vietnam_time.isoformat(),
         'total': len(data),
         'conversations': data
     })
@@ -115,3 +116,35 @@ def clear_all():
     
     return jsonify({'success': True})
 
+
+@history_bp.route('/api/latest')
+@login_required
+@active_required
+def get_latest():
+    """Get latest conversations (for real-time updates)"""
+    # Get last check timestamp from query param
+    since_str = request.args.get('since', '')
+    limit = request.args.get('limit', 10, type=int)
+    
+    query = ConversationHistory.query.filter_by(user_id=current_user.id)
+    
+    # Filter by timestamp if provided
+    if since_str:
+        try:
+            since = datetime.fromisoformat(since_str.replace('Z', '+00:00'))
+            query = query.filter(ConversationHistory.created_at > since)
+        except:
+            pass
+    
+    # Get latest conversations
+    conversations = query.order_by(ConversationHistory.created_at.desc())\
+        .limit(limit)\
+        .all()
+    
+    vietnam_time = datetime.utcnow() + timedelta(hours=7)
+    return jsonify({
+        'success': True,
+        'count': len(conversations),
+        'conversations': [conv.to_dict() for conv in reversed(conversations)],
+        'timestamp': vietnam_time.isoformat()
+    })

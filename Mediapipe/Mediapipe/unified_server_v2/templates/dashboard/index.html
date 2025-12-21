@@ -6,10 +6,16 @@
 <div class="container-fluid">
     <div class="row">
         <div class="col-12">
-            <h2 class="mb-4">
-                <i class="bi bi-speedometer2"></i> Dashboard
-                <small class="text-muted">Chào mừng, {{ current_user.full_name or current_user.username }}!</small>
-            </h2>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                    <small class="text-muted">Chào mừng, {{ current_user.full_name or current_user.username }}!</small>
+                </h2>
+                <span class="badge bg-success">
+                    <i class="bi bi-circle-fill" style="font-size: 0.5em; animation: pulse 2s infinite;"></i>
+                    Live
+                </span>
+            </div>
         </div>
     </div>
 
@@ -23,7 +29,7 @@
                             <h6 class="card-title mb-0">Tổng trò chuyện</h6>
                             <h2 class="mb-0">{{ total_conversations }}</h2>
                         </div>
-                        <i class="bi bi-chat-dots display-4 opacity-50"></i>
+                        <i class="bi bi-chat-dots display-4" style="opacity: 0.7;"></i>
                     </div>
                 </div>
             </div>
@@ -37,7 +43,7 @@
                             <h6 class="card-title mb-0">Ký hiệu</h6>
                             <h2 class="mb-0">{{ sign_count }}</h2>
                         </div>
-                        <i class="bi bi-hand-index-thumb display-4 opacity-50"></i>
+                        <i class="bi bi-hand-index-thumb display-4" style="opacity: 0.7;"></i>
                     </div>
                 </div>
             </div>
@@ -51,7 +57,7 @@
                             <h6 class="card-title mb-0">Giọng nói</h6>
                             <h2 class="mb-0">{{ speech_count }}</h2>
                         </div>
-                        <i class="bi bi-mic display-4 opacity-50"></i>
+                        <i class="bi bi-mic display-4" style="opacity: 0.7;"></i>
                     </div>
                 </div>
             </div>
@@ -65,7 +71,7 @@
                             <h6 class="card-title mb-0">7 ngày qua</h6>
                             <h2 class="mb-0">{{ recent_count }}</h2>
                         </div>
-                        <i class="bi bi-calendar-week display-4 opacity-50"></i>
+                        <i class="bi bi-calendar-week display-4" style="opacity: 0.7;"></i>
                     </div>
                 </div>
             </div>
@@ -137,7 +143,7 @@
                             </thead>
                             <tbody>
                                 {% for conv in latest_conversations %}
-                                <tr>
+                                <tr data-id="{{ conv.id }}">
                                     <td>
                                         {% if conv.input_type == 'sign' %}
                                         <span class="badge bg-success">
@@ -173,38 +179,185 @@
 {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-// Activity Chart
-const ctx = document.getElementById('activityChart');
-new Chart(ctx, {
-    type: 'line',
-    data: {
-        labels: {{ daily_data|map(attribute='date')|list|tojson }},
-        datasets: [{
-            label: 'Số lượng trò chuyện',
-            data: {{ daily_data|map(attribute='count')|list|tojson }},
-            borderColor: 'rgb(75, 192, 192)',
-            backgroundColor: 'rgba(75, 192, 192, 0.2)',
-            tension: 0.1,
-            fill: true
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                display: false
-            }
+    /* eslint-disable */
+    // Activity Chart Data (Jinja2 template variables)
+    const chartLabels = {{ daily_data | map(attribute = 'date') | list | tojson | safe }};
+    const chartData = {{ daily_data | map(attribute = 'count') | list | tojson | safe }};
+    /* eslint-enable */
+
+    // Create Chart
+    const ctx = document.getElementById('activityChart');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                label: 'Số lượng trò chuyện',
+                data: chartData,
+                borderColor: '#272343',
+                backgroundColor: '#bae8e8',
+                tension: 0.1,
+                fill: true
+            }]
         },
-        scales: {
-            y: {
-                beginAtZero: true,
-                ticks: {
-                    stepSize: 1
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
                 }
             }
         }
-    }
-});
-</script>
-{% endblock %}
+    });
 
+    // Real-time update for latest conversations
+    // Initialize lastCheckTime with the latest conversation's timestamp
+    let lastCheckTime = {% if latest_conversations and latest_conversations|length > 0 %}'{{ latest_conversations[0].created_at.isoformat() }}'{% else %}new Date().toISOString(){% endif %};
+    let isPolling = true;
+
+    function createConversationRow(conv) {
+        const typeClass = conv.input_type === 'sign' ? 'bg-success' : 'bg-info';
+        const typeText = conv.input_type === 'sign' ? 'Ký hiệu' : 'Giọng nói';
+        const typeIcon = conv.input_type === 'sign' ? 'bi-hand-index-thumb' : 'bi-mic';
+        const rawText = conv.raw_text.substring(0, 50);
+        const timeAgo = getTimeAgo(new Date(conv.created_at));
+
+        return `
+            <tr class="new-item" data-id="${conv.id}">
+                <td>
+                    <span class="badge ${typeClass}">
+                        <i class="bi ${typeIcon}"></i> ${typeText}
+                    </span>
+                </td>
+                <td><small>${rawText}...</small></td>
+                <td>${conv.processed_text}</td>
+                <td><small class="text-muted">${timeAgo}</small></td>
+            </tr>
+        `;
+    }
+
+    function getTimeAgo(date) {
+        const now = new Date();
+        const diff = Math.floor((now - date) / 1000);
+
+        if (diff < 60) return 'Vừa xong';
+        if (diff < 3600) return Math.floor(diff / 60) + ' phút trước';
+        if (diff < 86400) return Math.floor(diff / 3600) + ' giờ trước';
+        return date.toLocaleDateString('vi-VN');
+    }
+
+    function checkForNewConversations() {
+        if (!isPolling) return;
+
+        // Use current timestamp if lastCheckTime is not set
+        const sinceParam = lastCheckTime || new Date().toISOString();
+
+        fetch(`/history/api/latest?since=${encodeURIComponent(sinceParam)}&limit=5`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.count > 0) {
+                    const tbody = document.querySelector('.table tbody');
+                    if (!tbody) return;
+
+                    const emptyRow = tbody.querySelector('td[colspan="4"]');
+                    if (emptyRow) {
+                        emptyRow.parentElement.remove();
+                    }
+
+                    // Add new conversations
+                    data.conversations.forEach(conv => {
+                        const existingRow = tbody.querySelector(`tr[data-id="${conv.id}"]`);
+                        if (!existingRow) {
+                            const newRow = createConversationRow(conv);
+                            tbody.insertAdjacentHTML('afterbegin', newRow);
+
+                            // Remove animation class after animation
+                            setTimeout(() => {
+                                const row = tbody.querySelector(`tr[data-id="${conv.id}"]`);
+                                if (row) row.classList.remove('new-item');
+                            }, 500);
+
+                            // Keep only latest 10 rows
+                            const rows = tbody.querySelectorAll('tr');
+                            if (rows.length > 10) {
+                                for (let i = 10; i < rows.length; i++) {
+                                    rows[i].remove();
+                                }
+                            }
+                        }
+                    });
+
+                    // Update statistics
+                    updateStats(data.count);
+
+                    // Update last check time
+                    if (data.timestamp) {
+                        lastCheckTime = data.timestamp;
+                    }
+                }
+            })
+            .catch(err => console.error('Polling error:', err));
+    }
+
+    function updateStats(newCount) {
+        // Update total conversations counter
+        const totalConvEl = document.querySelector('.card.bg-primary h2');
+        if (totalConvEl) {
+            const current = parseInt(totalConvEl.textContent) || 0;
+            totalConvEl.textContent = current + (newCount || 1);
+        }
+
+        // Update sign/speech counts based on new conversations
+        // Note: This is a simplified update. For accurate counts, you'd need to fetch from server
+        // For now, we'll just update the total count
+    }
+
+    // Start polling every 2 seconds
+    setInterval(checkForNewConversations, 2000);
+
+    // Stop polling when page is hidden
+    document.addEventListener('visibilitychange', () => {
+        isPolling = !document.hidden;
+    });
+</script>
+
+<style>
+    .new-item {
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            background-color: #bae8e8;
+            transform: translateX(-20px);
+            opacity: 0;
+        }
+
+        to {
+            background-color: transparent;
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.3;
+        }
+    }
+</style>
+{% endblock %}

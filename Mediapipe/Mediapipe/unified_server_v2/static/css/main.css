@@ -1,15 +1,66 @@
-/* 
- * Main CSS - Custom styles for Sign Language Recognition System
- * 
- * Bạn có thể thêm custom styles ở đây
- * Hoặc dùng Bootstrap classes có sẵn
+/*
+ * Main CSS - Import all stylesheets
+ * Sign Language Recognition System v2.0
  */
 
-/* Example custom styles */
-:root {
-    --primary-color: #0d6efd;
-    --secondary-color: #6c757d;
+/* Import order matters */
+@import url('variables.css');
+@import url('base.css');
+@import url('components.css');
+@import url('auth.css');
+@import url('admin.css');
+
+/* Additional global styles */
+.container-fluid {
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
 }
 
-/* Add your custom styles here */
+main {
+    min-height: calc(100vh - 200px);
+}
 
+/* Text utilities */
+.text-headline {
+    color: var(--color-headline);
+}
+
+.text-paragraph {
+    color: var(--color-paragraph);
+}
+
+.text-highlight {
+    color: var(--color-highlight);
+}
+
+/* Background utilities */
+.bg-main {
+    background-color: var(--color-main);
+}
+
+.bg-secondary-custom {
+    background-color: var(--color-secondary);
+}
+
+.bg-tertiary {
+    background-color: var(--color-tertiary);
+}
+
+.bg-highlight {
+    background-color: var(--color-highlight);
+}
+
+/* Border utilities */
+.border-custom {
+    border: var(--border-width) solid var(--border-color);
+}
+
+/* Remove any remaining shadows */
+* {
+    box-shadow: none !important;
+}
+
+/* Remove any remaining gradients */
+* {
+    background-image: none !important;
+}

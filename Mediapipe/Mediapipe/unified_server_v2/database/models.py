@@ -3,12 +3,17 @@
 """
 Database Models for Sign Language Recognition System
 """
-from datetime import datetime
+from datetime import datetime, timedelta
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 
 db = SQLAlchemy()
+
+
+def get_vietnam_time():
+    """Get current time in Vietnam timezone (UTC+7)"""
+    return datetime.utcnow() + timedelta(hours=7)
 
 
 class User(UserMixin, db.Model):
@@ -33,7 +38,7 @@ class User(UserMixin, db.Model):
     api_key = db.Column(db.String(64), unique=True, index=True)
     
     # Timestamps
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=get_vietnam_time)
     last_login = db.Column(db.DateTime)
     
     # Relationships
@@ -122,7 +127,7 @@ class ActivityLog(db.Model):
     user_agent = db.Column(db.String(255))
     
     # Timestamp
-    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    created_at = db.Column(db.DateTime, default=get_vietnam_time, index=True)
     
     def to_dict(self):
         """Convert to dictionary"""
@@ -146,7 +151,7 @@ class SystemSettings(db.Model):
     key = db.Column(db.String(100), unique=True, nullable=False, index=True)
     value = db.Column(db.Text)
     description = db.Column(db.Text)
-    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=get_vietnam_time, onupdate=get_vietnam_time)
     
     def __repr__(self):
         return f'<Setting {self.key}>'

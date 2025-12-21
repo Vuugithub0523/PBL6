@@ -1,0 +1,349 @@
+/*
+ * Component Styles
+ * Buttons, Cards, Navbar, etc.
+ */
+
+/* ===== BUTTONS ===== */
+.btn {
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: none !important;
+    background-image: none !important;
+}
+
+.btn-primary {
+    background-color: var(--color-button);
+    color: var(--color-button-text);
+    border-color: var(--color-button);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--color-highlight);
+    color: var(--color-button-text);
+    border-color: var(--color-highlight);
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-headline);
+    border-color: var(--color-secondary);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    background-color: var(--color-tertiary);
+    color: var(--color-headline);
+    border-color: var(--color-tertiary);
+}
+
+.btn-outline-primary {
+    background-color: transparent;
+    color: var(--color-button);
+    border-color: var(--color-button);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--color-button);
+    color: var(--color-button-text);
+}
+
+.btn-success {
+    background-color: var(--color-tertiary);
+    color: var(--color-headline);
+    border-color: var(--color-tertiary);
+}
+
+.btn-info {
+    background-color: var(--color-secondary);
+    color: var(--color-headline);
+    border-color: var(--color-secondary);
+}
+
+.btn-warning {
+    background-color: var(--color-highlight);
+    color: var(--color-button-text);
+    border-color: var(--color-highlight);
+}
+
+/* ===== CARDS ===== */
+.card {
+    background-color: var(--color-main);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: none !important;
+}
+
+.card-header {
+    background-color: var(--color-secondary);
+    border-bottom: var(--border-width) solid var(--border-color);
+    color: var(--color-headline);
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+.card-footer {
+    background-color: var(--color-secondary);
+    border-top: var(--border-width) solid var(--border-color);
+    padding: 0.75rem 1rem;
+}
+
+/* Card variants */
+.card.text-white.bg-primary {
+    background-color: var(--color-button) !important;
+    color: var(--color-button-text) !important;
+    border-color: var(--color-button);
+}
+
+.card.text-white.bg-success {
+    background-color: var(--color-tertiary) !important;
+    color: var(--color-headline) !important;
+    border-color: var(--color-tertiary);
+}
+
+.card.text-white.bg-info {
+    background-color: var(--color-secondary) !important;
+    color: var(--color-headline) !important;
+    border-color: var(--color-secondary);
+}
+
+.card.text-white.bg-warning {
+    background-color: var(--color-highlight) !important;
+    color: var(--color-button-text) !important;
+    border-color: var(--color-highlight);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background-color: var(--color-headline) !important;
+    border-bottom: var(--border-width) solid var(--border-color);
+    box-shadow: none !important;
+}
+
+.navbar-brand,
+.navbar-nav .nav-link {
+    color: var(--color-background) !important;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+    color: var(--color-highlight) !important;
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--color-highlight) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--color-background);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown-menu {
+    background-color: var(--color-main);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: none !important;
+}
+
+.dropdown-item {
+    color: var(--color-paragraph);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--color-secondary);
+    color: var(--color-headline);
+}
+
+.dropdown-divider {
+    border-top-color: var(--border-color);
+}
+
+/* ===== FORMS ===== */
+.form-control,
+.form-select {
+    background-color: var(--color-main);
+    border: var(--border-width) solid var(--border-color);
+    color: var(--color-paragraph);
+    border-radius: var(--border-radius);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--color-main);
+    border-color: var(--color-button);
+    color: var(--color-paragraph);
+    box-shadow: none !important;
+}
+
+.input-group-text {
+    background-color: var(--color-secondary);
+    border: var(--border-width) solid var(--border-color);
+    color: var(--color-headline);
+}
+
+.form-label {
+    color: var(--color-headline);
+    font-weight: 500;
+}
+
+/* ===== ALERTS ===== */
+.alert {
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: none !important;
+}
+
+.alert-primary {
+    background-color: var(--color-secondary);
+    color: var(--color-headline);
+    border-color: var(--color-button);
+}
+
+.alert-success {
+    background-color: var(--color-tertiary);
+    color: var(--color-headline);
+    border-color: var(--color-tertiary);
+}
+
+.alert-warning {
+    background-color: var(--color-highlight);
+    color: var(--color-button-text);
+    border-color: var(--color-highlight);
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #dc3545;
+}
+
+.alert-info {
+    background-color: var(--color-secondary);
+    color: var(--color-headline);
+    border-color: var(--color-secondary);
+}
+
+/* ===== BADGES ===== */
+.badge {
+    border: var(--border-width) solid transparent;
+    border-radius: var(--border-radius);
+}
+
+.badge.bg-primary {
+    background-color: var(--color-button) !important;
+    color: var(--color-button-text) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--color-tertiary) !important;
+    color: var(--color-headline) !important;
+}
+
+.badge.bg-info {
+    background-color: var(--color-secondary) !important;
+    color: var(--color-headline) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--color-highlight) !important;
+    color: var(--color-button-text) !important;
+}
+
+/* ===== TABLES ===== */
+.table {
+    color: var(--color-paragraph);
+}
+
+.table thead th {
+    background-color: var(--color-secondary);
+    color: var(--color-headline);
+    border-bottom: 2px solid var(--border-color);
+    font-weight: 600;
+}
+
+.table tbody tr {
+    border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.table tbody tr:hover {
+    background-color: var(--color-secondary);
+}
+
+/* ===== LIST GROUP ===== */
+.list-group-item {
+    background-color: var(--color-main);
+    border: var(--border-width) solid var(--border-color);
+    color: var(--color-paragraph);
+}
+
+.list-group-item:hover {
+    background-color: var(--color-secondary);
+}
+
+.list-group-item.active {
+    background-color: var(--color-button);
+    color: var(--color-button-text);
+    border-color: var(--color-button);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: var(--color-secondary) !important;
+    border-top: var(--border-width) solid var(--border-color);
+    color: var(--color-paragraph);
+    box-shadow: none !important;
+}
+
+/* ===== MODAL ===== */
+.modal-content {
+    background-color: var(--color-main);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: none !important;
+}
+
+.modal-header {
+    background-color: var(--color-secondary);
+    border-bottom: var(--border-width) solid var(--border-color);
+    color: var(--color-headline);
+}
+
+.modal-footer {
+    background-color: var(--color-secondary);
+    border-top: var(--border-width) solid var(--border-color);
+}
+
+/* ===== OVERRIDE BOOTSTRAP UTILITIES ===== */
+.shadow,
+.shadow-sm,
+.shadow-lg,
+.shadow-none {
+    box-shadow: none !important;
+}
+
+/* Remove all text shadows */
+.text-shadow {
+    text-shadow: none !important;
+}
+
+/* Override Bootstrap bg gradients */
+.bg-gradient-primary,
+.bg-gradient-secondary,
+.bg-gradient-success,
+.bg-gradient-info,
+.bg-gradient-warning {
+    background-image: none !important;
+}
+

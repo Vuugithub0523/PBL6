@@ -17,7 +17,7 @@ VSL_ALPHABET = [
     {'letter': 'B', 'image': 'b.jpg', 'description': 'Chữ B trong ngôn ngữ ký hiệu'},
     {'letter': 'C', 'image': 'c.jpg', 'description': 'Chữ C trong ngôn ngữ ký hiệu'},
     {'letter': 'D', 'image': 'd.jpg', 'description': 'Chữ D trong ngôn ngữ ký hiệu'},
-    {'letter': 'Đ', 'image': 'dd.jpg', 'description': 'Chữ Đ trong ngôn ngữ ký hiệu'},
+    {'letter': 'Đ', 'image': 'đ.jpg', 'description': 'Chữ Đ trong ngôn ngữ ký hiệu'},
     {'letter': 'E', 'image': 'e.jpg', 'description': 'Chữ E trong ngôn ngữ ký hiệu'},
     {'letter': 'G', 'image': 'g.jpg', 'description': 'Chữ G trong ngôn ngữ ký hiệu'},
     {'letter': 'H', 'image': 'h.jpg', 'description': 'Chữ H trong ngôn ngữ ký hiệu'},
@@ -36,6 +36,8 @@ VSL_ALPHABET = [
     {'letter': 'V', 'image': 'v.jpg', 'description': 'Chữ V trong ngôn ngữ ký hiệu'},
     {'letter': 'X', 'image': 'x.jpg', 'description': 'Chữ X trong ngôn ngữ ký hiệu'},
     {'letter': 'Y', 'image': 'y.jpg', 'description': 'Chữ Y trong ngôn ngữ ký hiệu'},
+    {'letter': "'", 'image': "'.jpg", 'description': 'Dấu phẩy trên trong ngôn ngữ ký hiệu'},
+    {'letter': '^', 'image': '^.jpg', 'description': 'Dấu mũ trong ngôn ngữ ký hiệu'},
 ]
 
 

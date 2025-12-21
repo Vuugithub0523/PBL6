@@ -1,0 +1,89 @@
+/*
+ * Base Styles
+ * Reset and global styles
+ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-paragraph);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+/* Remove all box-shadows */
+*,
+*::before,
+*::after {
+    box-shadow: none !important;
+}
+
+/* Remove all gradients */
+* {
+    background-image: none !important;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-headline);
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: var(--spacing-md);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+/* Paragraphs */
+p {
+    color: var(--color-paragraph);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Links */
+a {
+    color: var(--color-headline);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--color-button);
+}
+
+/* Remove Bootstrap shadows */
+.card,
+.btn,
+.navbar,
+.dropdown-menu,
+.modal-content,
+.alert,
+.list-group-item {
+    box-shadow: none !important;
+}
+
+/* Remove Bootstrap gradients */
+.btn-primary,
+.btn-success,
+.btn-info,
+.btn-warning,
+.bg-primary,
+.bg-success,
+.bg-info,
+.bg-warning {
+    background-image: none !important;
+}
+
